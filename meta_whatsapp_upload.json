@@ -1,0 +1,45 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Meta WhatsApp Media Upload API",
+    "version": "1.0.0"
+  },
+  "host": "graph.facebook.com",
+  "basePath": "/v23.0",
+  "schemes": ["https"],
+  "paths": {
+    "/{PhoneNumberID}/media": {
+      "post": {
+        "summary": "Upload a media file to Meta WhatsApp API",
+        "description": "Uploads a file using multipart/form-data to the Meta Graph API.",
+        "consumes": ["multipart/form-data"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "PhoneNumberID",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "messaging_product",
+            "in": "formData",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "file",
+            "in": "formData",
+            "required": true,
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Media uploaded successfully"
+          }
+        }
+      }
+    }
+  }
+}
